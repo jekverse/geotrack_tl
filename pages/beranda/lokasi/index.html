@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Logo & title -->
+    <link rel="icon" href="../../assets/images/logo_loktrac.jpeg" />
+    <title>GeoTrack | Dasboard</title>
+    <!-- 1. Import Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <!-- 2. Import Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    <!-- 3. Import Local CSS -->
+    <link rel="stylesheet" href="../../../assets/css/beranda.css" />
+</head>
+
+<body class="lokasi-page">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #ff7300;">
+        <div class="container-fluid">
+
+            <!-- Logo -->
+            <div class="d-flex align-items-center">
+                <img class="img-fluid rounded-circle me-2" src="../../../assets/images/logo_loktrac.jpeg"
+                    alt="navbar-logo" width="40" height="40" />
+                <a class="navbar-brand" href="../index.html"><strong>GeoTrack</strong></a>
+            </div>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <!-- User Info (Mobile) -->
+                    <li class="nav-item d-md-none">
+                        <div class="nav-link text-white">
+                            <div class="d-flex align-items-center">
+                                <img src="../../../assets/images/trump.jpg" alt="User" class="rounded-circle me-2"
+                                    width="32" height="32">
+                                <div>
+                                    <div class="fw-bold">Team Leader</div>
+                                    <small class="text-white-50">Supervisor</small>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- 1. Register -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            <i class="bi bi-person-plus me-1"></i> Register
+                        </a>
+                    </li>
+
+                    <!-- 2. Profile -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white" data-bs-toggle="modal" data-bs-target="#profileModal">
+                            <i class="bi bi-gear me-1"></i> Profile
+                        </a>
+                    </li>
+
+                    <!-- 3. Keluar -->
+                    <li class="nav-item">
+                        <a href="../.." class="nav-link text-white"
+                            onclick="return confirm('Yakin ingin keluar dari akun ini?')">
+                            <i class="bi bi-box-arrow-left me-1"></i> Keluar
+                        </a>
+                    </li>
+
+                    <!-- 4. User Profile Picture (Desktop) -->
+                    <li class="nav-item d-none d-md-flex">
+                        <div class="nav-link text-white">
+                            <img src="../../../assets/images/trump.jpg" alt="User" class="rounded-circle" width="32"
+                                height="32">
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- #######################################################################################  -->
+    <!--                                MODAL-MODAL NAVAR                                         -->
+    <!-- #######################################################################################  -->
+
+
+    <!-- 1. MODAL REGISTER -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header text-white d-block d-flex" style="background-color: #ff7300;">
+                    <div class="col-4">
+                        <img class="logo" src="../../../assets/images/logo_loktrac.jpeg">
+                    </div>
+                    <div class="col-4 d-block text-center">
+                        <h2 class="modal-title" id="registerModalLabel">Buat Akun</h2>
+                    </div>
+                    <div class="col-4 text-end px-2">
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                    </div>
+                </div>
+                <form action="../../index.html">
+                    <div class="modal-body">
+                        <div class="row">
+                            <!-- Kolom kiri Ke Kolom Kanan-->
+                            <div class="mb-3 col-md-6">
+                                <label for="reg-nama" class="form-label"><strong>Nama Lengkap</strong></label>
+                                <input type="text" class="form-control" id="reg-nama"
+                                    placeholder="Masukkan Nama Lengkap" required>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label for="reg-nik" class="form-label"><strong>NIK</strong></label>
+                                <input type="text" class="form-control" id="reg-nik" placeholder="Masukkan NIK"
+                                    required>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label for="reg-posisi" class="form-label"><strong>Posisi</strong></label>
+                                <input type="text" class="form-control" id="reg-posisi" placeholder="Masukkan Posisi"
+                                    required>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label for="reg-jk" class="form-label"><strong>Jenis Kelamin</strong></label>
+                                <select class="form-select" id="reg-jk" required>
+                                    <option value="">Pilih Jenis Kelamin</option>
+                                    <option value="L">Laki-laki</option>
+                                    <option value="P">Perempuan</option>
+                                </select>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label for="reg-alamat" class="form-label"><strong>Alamat</strong></label>
+                                <input type="text" class="form-control" id="reg-alamat" placeholder="Masukkan Alamat"
+                                    required>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label for="reg-telp" class="form-label"><strong>No Telepon</strong></label>
+                                <input type="tel" class="form-control" id="reg-telp" placeholder="Masukkan No Telepon"
+                                    required>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label for="reg-password" class="form-label"><strong>Kata Sandi</strong></label>
+                                <input type="password" class="form-control" id="reg-password"
+                                    placeholder="Masukkan Kata Sandi" required>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label for="reg-foto" class="form-label"><strong>Upload Foto</strong></label>
+                                <input type="file" class="form-control" id="reg-foto" accept="image/*">
+                            </div>
+                            <div class="col-12 text-end mt-3">
+                                <button type="button" class="btn btn-secondary me-2"
+                                    data-bs-dismiss="modal">Batal</button>
+                                <button type="submit" class="btn btn-primary">Daftar</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MODAL PROFILE -->
+    <!-- MODAL PROFILE (READ-ONLY) -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <!-- HEADER -->
+                <div class="modal-header text-white d-flex align-items-center" style="background-color: #ff7300;">
+                    <div class="me-3">
+                        <img src="../../../assets/images/logo_loktrac.jpeg" alt="Logo" class="logo">
+                    </div>
+                    <div class="flex-grow-1 text-center">
+                        <h5 class="modal-title mb-0" id="profileModalLabel">Profil Pengguna</h5>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <!-- Foto Profil (opsional) -->
+                        <div class="col-md-3 text-center">
+                            <div class="mb-2">
+                                <img src="../../../assets/images/trump.jpg" alt="Foto Profil" class="img-fluid rounded"
+                                    style="max-height:150px;">
+                            </div>
+                        </div>
+
+                        <!-- Data Profil -->
+                        <div class="col-md-9">
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Nama Lengkap</label>
+                                    <input type="text" class="form-control-plaintext" readonly value="John Doe">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">NIK</label>
+                                    <input type="text" class="form-control-plaintext" readonly value="1234567890123456">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Posisi</label>
+                                    <input type="text" class="form-control-plaintext" readonly value="Supervisor">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Jenis Kelamin</label>
+                                    <input type="text" class="form-control-plaintext" readonly value="Laki-laki">
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Alamat</label>
+                                    <textarea class="form-control-plaintext" rows="2" readonly
+                                        style="white-space: pre-wrap;">Jl. Merdeka No. 45, Jakarta</textarea>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">No. Telepon</label>
+                                    <input type="text" class="form-control-plaintext" readonly value="081234567890">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Password</label>
+                                    <!-- tampilkan masked password sebagai teks, read-only -->
+                                    <input type="text" class="form-control-plaintext" readonly value="••••••••">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <!-- Jika ingin opsi edit (mis. buka modal lain), boleh aktifkan; untuk sekarang nonaktif -->
+                    <!-- <button type="button" class="btn btn-primary" id="btnEditProfile">Edit</button> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MODAL KOORDINAT -->
+    <div class="modal fade" id="koordinatModal" tabindex="-1" aria-labelledby="koordinatModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <!-- HEADER -->
+                <div class="modal-header text-white d-flex align-items-center" style="background-color: #ff7300;">
+                    <div class="me-3">
+                        <img src="../../../assets/images/logo_loktrac.jpeg" alt="Logo" class="logo">
+                    </div>
+                    <div class="flex-grow-1 text-center">
+                        <h5 class="modal-title mb-0" id="koordinatModalLabel">Koordinat Lokasi</h5>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="latitude" class="form-label fw-semibold">Latitude</label>
+                        <input type="text" class="form-control" id="latitude" placeholder="Masukkan latitude">
+                        <small class="text-muted">Contoh: -6.2088</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="longitude" class="form-label fw-semibold">Longitude</label>
+                        <input type="text" class="form-control" id="longitude" placeholder="Masukkan longitude">
+                        <small class="text-muted">Contoh: 106.8456</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deskripsi-lokasi" class="form-label fw-semibold">Deskripsi Lokasi</label>
+                        <textarea class="form-control" id="deskripsi-lokasi" rows="3" placeholder="Masukkan deskripsi lokasi (opsional)"></textarea>
+                    </div>
+                </div>
+                <!-- FOOTER -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" onclick="simpanKoordinat()">Simpan Koordinat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="main-content">
+      <div class="container-fluid py-4">
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h3 class="mb-3">Tambahkan Alamat Toko</h3>
+                <p class="text-muted">Masukkan informasi lengkap toko yang akan ditambahkan ke sistem</p>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-body p-3 p-md-4">
+                        <form id="formTambahToko">
+                            <div class="row">
+                                <!-- Nama Toko -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="nama-toko" class="form-label">
+                                        <i class="bi bi-shop me-2"></i>Nama Toko
+                                    </label>
+                                    <input type="text" class="form-control" id="nama-toko"
+                                        placeholder="Masukkan nama toko" required>
+                                </div>
+
+                                <!-- Kode Toko -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="kode-toko" class="form-label">
+                                        <i class="bi bi-tag me-2"></i>Kode Toko
+                                    </label>
+                                    <input type="text" class="form-control" id="kode-toko"
+                                        placeholder="Masukkan kode toko" required>
+                                </div>
+
+                                <!-- No Telp Toko -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="telp-toko" class="form-label">
+                                        <i class="bi bi-telephone me-2"></i>No Telp Toko
+                                    </label>
+                                    <input type="tel" class="form-control" id="telp-toko"
+                                        placeholder="Masukkan nomor telepon toko" required>
+                                </div>
+
+                                <!-- Alamat Toko -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="alamat-toko" class="form-label">
+                                        <i class="bi bi-geo-alt me-2"></i>Alamat Toko
+                                    </label>
+                                    <input type="text" class="form-control" id="alamat-toko"
+                                        placeholder="Masukkan alamat toko" required>
+                                </div>
+
+                                <!-- Foto Toko -->
+                                <div class="col-12 mb-4">
+                                    <label for="foto-toko" class="form-label">
+                                        <i class="bi bi-image me-2"></i>Foto Toko
+                                    </label>
+                                    <div class="d-flex align-items-center">
+                                        <input type="file" class="form-control" id="foto-toko" accept="image/*"
+                                            required>
+                                        <div class="ms-3">
+                                            <img id="preview-foto" src="../../../assets/images/logo_geotrack.jpeg"
+                                                alt="Preview" class="rounded"
+                                                style="width: 80px; height: 80px; object-fit: cover; border: 2px solid #e0e0e0;">
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">Format: JPG, PNG. Maksimal 2MB</small>
+                                </div>
+
+                                <!-- Kotak Peta Sederhana -->
+                                <div class="col-12 mb-4">
+                                    <div class="p-3" style="background-color: #e8e8e8; border-radius: 8px; min-height: 150px; position: relative; cursor: pointer;"
+                                         data-bs-toggle="modal" data-bs-target="#koordinatModal" title="Klik untuk mengatur koordinat">
+                                        <!-- Jalan Horizontal -->
+                                        <div style="position: absolute; top: 40%; left: 0; right: 0; height: 20px; background-color: #d0d0d0;"></div>
+                                        
+                                        <!-- Jalan Vertikal -->
+                                        <div style="position: absolute; left: 35%; top: 0; bottom: 0; width: 20px; background-color: #d0d0d0;"></div>
+                                        
+                                        <!-- Bangunan 1 -->
+                                        <div style="position: absolute; top: 15px; left: 15px; width: 80px; height: 40px; background-color: #b8b8b8;"></div>
+                                        
+                                        <!-- Bangunan 2 -->
+                                        <div style="position: absolute; top: 15px; right: 15px; width: 60px; height: 40px; background-color: #c0c0c0;"></div>
+                                        
+                                        <!-- Bangunan 3 -->
+                                        <div style="position: absolute; bottom: 15px; left: 15px; width: 70px; height: 35px; background-color: #c0c0c0;"></div>
+                                        
+                                        <!-- Bangunan 4 -->
+                                        <div style="position: absolute; bottom: 15px; right: 15px; width: 90px; height: 35px; background-color: #b8b8b8;"></div>
+                                        
+                                        <!-- Marker Lokasi -->
+                                        <div style="position: absolute; top: 38%; left: 34%; width: 24px; height: 24px; background-color: #ff0000; border-radius: 50%; border: 3px solid white;"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Buttons -->
+                                <div class="col-12">
+                                    <div class="row g-2">
+                                        <!-- Tombol Kiri -->
+                                        <div class="col-md-6 col-12">
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <button type="button" class="btn btn-outline-secondary flex-fill flex-md-grow-0" onclick="kembaliKeBeranda()">
+                                                    <i class="bi bi-house me-2"></i>Kembali ke Beranda
+                                                </button>
+                                                <button type="button" class="btn btn-secondary flex-fill flex-md-grow-0" onclick="resetForm()">
+                                                    <i class="bi bi-arrow-clockwise me-2"></i>Reset
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <!-- Tombol Kanan -->
+                                        <div class="col-md-6 col-12">
+                                            <div class="d-flex flex-wrap gap-2 justify-content-end">
+                                                <button type="submit" class="btn btn-primary flex-fill flex-md-grow-0">
+                                                    <i class="bi bi-check-circle me-2"></i>Simpan Toko
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ##################################################################################### -->
+    <!--                                  FOOTER                                               -->
+    <!-- ####################################################################################  -->
+    <footer class="gt-footer">
+      <div class="container">
+            <div class="row">
+              <!-- Company Info -->
+              <div class="col-lg-4 col-md-6 mb-4">
+                <div class="gt-footer-section">
+                  <h5 class="gt-footer-title">GeoTrack</h5>
+                  <p class="gt-footer-text">Sistem pelacakan dan monitoring lokasi toko yang terintegrasi untuk meningkatkan efisiensi operasional.</p>
+                  <div class="d-flex align-items-center mt-4 pt-4 border-top border-secondary">
+                    <img src="../../../assets/images/logo_loktrac.jpeg" alt="GeoTrack Logo" class="gt-footer-logo me-2">
+                    <small class="text-secondary">&copy; 2024 GeoTrack. All rights reserved.</small>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Quick Links -->
+              <div class="col-lg-4 col-md-6 mb-4">
+                <div class="gt-footer-section">
+                  <h5 class="gt-footer-title">Menu Cepat</h5>
+                  <div class="mt-3">
+                    <div class="row g-2">
+                      <div class="col-6">
+                        <a href="../index.html" class="gt-footer-link">
+                          <i class="bi bi-house me-2"></i>Beranda
+                        </a>
+                      </div>
+                      <div class="col-6">
+                        <a href="../lokasi/index.html" class="gt-footer-link">
+                          <i class="bi bi-geo-alt me-2"></i>Tambah Lokasi
+                        </a>
+                      </div>
+                      <div class="col-6">
+                        <a href="../check_report/index.html" class="gt-footer-link">
+                          <i class="bi bi-clipboard-check me-2"></i>Check Report
+                        </a>
+                      </div>
+                      <div class="col-6">
+                        <a href="../schedule/index.html" class="gt-footer-link">
+                          <i class="bi bi-calendar me-2"></i>Schedule
+                        </a>
+                      </div>
+                      <div class="col-6">
+                        <a href="../kalender_revisi/index.html" class="gt-footer-link">
+                          <i class="bi bi-calendar-event me-2"></i>Kalender Revisi
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Contact Info -->
+              <div class="col-lg-4 col-md-12 mb-4">
+                <div class="gt-footer-section">
+                  <h5 class="gt-footer-title">Hubungi Kami</h5>
+                  <div class="mt-3">
+                    <div class="gt-footer-contact-item">
+                      <i class="bi bi-telephone me-2"></i>
+                      <span>+62 21 1234 5678</span>
+                    </div>
+                    <div class="gt-footer-contact-item">
+                      <i class="bi bi-envelope me-2"></i>
+                      <span>info@geotrack.id</span>
+                    </div>
+                    <div class="gt-footer-contact-item">
+                      <i class="bi bi-geo-alt me-2"></i>
+                      <span>Jakarta, Indonesia</span>
+                    </div>
+                    <div class="gt-footer-contact-item">
+                      <i class="bi bi-clock me-2"></i>
+                      <span>Senin - Jumat: 08:00 - 17:00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Social Media & Copyright -->
+            <div class="mt-4 pt-3 border-top border-secondary">
+              <div class="row align-items-center">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <div class="d-flex gap-3 justify-content-center justify-content-md-start">
+                    <a href="#" class="gt-footer-social-link">
+                      <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#" class="gt-footer-social-link">
+                      <i class="bi bi-twitter"></i>
+                    </a>
+                    <a href="#" class="gt-footer-social-link">
+                      <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="#" class="gt-footer-social-link">
+                      <i class="bi bi-linkedin"></i>
+                    </a>
+                  </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                  <small class="text-secondary">
+                    Developed with <i class="bi bi-heart-fill text-danger"></i> by GeoTrack Team
+                  </small>
+                </div>
+              </div>
+            </div>
+      </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Preview foto saat dipilih
+        document.getElementById('foto-toko').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('preview-foto').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Reset form
+        function resetForm() {
+            if (confirm('Apakah Anda yakin ingin mereset semua input?')) {
+                document.getElementById('formTambahToko').reset();
+                document.getElementById('preview-foto').src = '../../../assets/images/logo_geotrack.jpeg';
+            }
+        }
+
+        // Submit form
+        document.getElementById('formTambahToko').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Validasi sederhana
+            const nama = document.getElementById('nama-toko').value;
+            const kode = document.getElementById('kode-toko').value;
+            const telp = document.getElementById('telp-toko').value;
+            const alamat = document.getElementById('alamat-toko').value;
+
+            if (!nama || !kode || !telp || !alamat) {
+                showNotification('Semua field harus diisi!', 'danger');
+                return;
+            }
+
+            // Simpan data (dalam aplikasi nyata, ini akan mengirim ke server)
+            showNotification('Data toko berhasil disimpan!', 'success');
+
+            // Reset form setelah berhasil
+            setTimeout(() => {
+                resetForm();
+            }, 2000);
+        });
+
+        // Fungsi notifikasi sederhana
+        function showNotification(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+
+            document.body.appendChild(alertDiv);
+
+            // Auto remove setelah 3 detik
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 3000);
+        }
+
+        // Simpan koordinat dari modal
+        function simpanKoordinat() {
+            const latitude = document.getElementById('latitude').value;
+            const longitude = document.getElementById('longitude').value;
+            const deskripsi = document.getElementById('deskripsi-lokasi').value;
+
+            // Validasi input
+            if (!latitude || !longitude) {
+                showNotification('Latitude dan Longitude harus diisi!', 'danger');
+                return;
+            }
+
+            // Validasi format koordinat (sederhana)
+            const latPattern = /^-?([0-8]?[0-9]|90)\.([0-9]{1,6})$/;
+            const lngPattern = /^-?([0-9]{1,3}|1[0-7][0-9]|180)\.([0-9]{1,6})$/;
+
+            if (!latPattern.test(latitude) || !lngPattern.test(longitude)) {
+                showNotification('Format koordinat tidak valid!', 'danger');
+                return;
+            }
+
+            // Simpan ke localStorage (dalam aplikasi nyata, ini akan mengirim ke server)
+            const koordinatData = {
+                latitude: latitude,
+                longitude: longitude,
+                deskripsi: deskripsi
+            };
+            localStorage.setItem('koordinatToko', JSON.stringify(koordinatData));
+
+            // Tampilkan notifikasi
+            showNotification('Koordinat berhasil disimpan!', 'success');
+
+            // Tutup modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('koordinatModal'));
+            modal.hide();
+
+            // Update marker pada peta (opsional)
+            updateMapMarker(latitude, longitude);
+        }
+
+        // Fungsi untuk update marker pada peta (hanya visual)
+        function updateMapMarker(lat, lng) {
+            // Dalam implementasi nyata, ini akan mengupdate posisi marker pada peta
+            console.log('Marker updated to:', lat, lng);
+        }
+
+        // Load koordinat jika ada saat halaman dimuat
+        window.addEventListener('load', function () {
+            const koordinat = localStorage.getItem('koordinatToko');
+            if (koordinat) {
+                const koordinatData = JSON.parse(koordinat);
+                document.getElementById('latitude').value = koordinatData.latitude || '';
+                document.getElementById('longitude').value = koordinatData.longitude || '';
+                document.getElementById('deskripsi-lokasi').value = koordinatData.deskripsi || '';
+            }
+        });
+
+        // Fungsi untuk kembali ke beranda
+        function kembaliKeBeranda() {
+            if (confirm('Apakah Anda yakin ingin kembali ke halaman beranda? Perubahan yang belum disimpan akan hilang.')) {
+                window.location.href = '../index.html';
+            }
+        }
+    </script>
+
+    <!-- IMPORT JS Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
